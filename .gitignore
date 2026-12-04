@@ -1,0 +1,8 @@
+# Ignore the .env file (usually stores keys and tokens)
+.env
+
+# Ignore the entire data/ folder (stores Kaggle data)
+data/
+
+# Ignore all CSV files (prevent large data files from being uploaded)
+*.csv
