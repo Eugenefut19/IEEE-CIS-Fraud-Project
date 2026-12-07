@@ -42,6 +42,21 @@ The dataset has no customer ID, so the project infers an entity, the **uid**, fr
 
 On the test slice, 3.1% of uids contain fraud. The riskiest 5% of uids is **42% fraud (13.5x lift)**, the riskiest 10% catches **78%** of fraudulent uids, the riskiest 20% catches **88%**, and KS is **71.2**.
 
+### Full 20-bin tables
+
+Every bin, with the number of rows, frauds, score range, fraud rate, lift and cumulative share of fraud caught. GitHub shows each CSV as a sortable table.
+
+| Slice | Level | Table |
+|---|---|---|
+| Test (final, evaluated once) | Transactions | [`test_bins_transactions.csv`](docs/test_bins_transactions.csv) |
+| Test (final, evaluated once) | uids | [`test_bins_uids.csv`](docs/test_bins_uids.csv) |
+| Validation (used for early stopping) | Transactions | [`valid_bins_transactions.csv`](docs/valid_bins_transactions.csv) |
+| Validation (used for early stopping) | uids | [`valid_bins_uids.csv`](docs/valid_bins_uids.csv) |
+
+The validation tables guided training, so they look slightly better than the test tables (for example, the riskiest 20% of validation transactions catch 86% of fraud versus 82% on test). The test tables are the honest numbers.
+
+Column guide: `n` rows in the bin, `frauds` frauds in the bin, `fraud_rate` = frauds / n, `lift` = fraud rate divided by the overall rate, `cum_pct_pop` and `cum_pct_frauds` = cumulative share of rows and of all fraud (riskiest bin first), `ks` = gap between cumulative fraud and cumulative non-fraud.
+
 ---
 
 ## Why the model decides what it decides: Shapley values
