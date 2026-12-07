@@ -6,6 +6,6 @@ dependencies:
   - pip
   - pip:
       - azureml-inference-server-http
-      - xgboost==REPLACE_WITH_YOUR_DATABRICKS_XGBOOST_VERSION
+      - xgboost==3.4.1
       - pandas
       - numpy
